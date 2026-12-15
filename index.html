@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buscador de endereço por CEP usando a API ViaCEP.">
+  <title>BuscaCEP — Buscador de Endereço</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <span class="icone" aria-hidden="true">⌖</span>
+      <p class="sobretitulo">CONSULTA DE ENDEREÇO</p>
+      <h1>Busca<span>CEP</span></h1>
+      <p class="descricao">Encontre um endereço informando o CEP.</p>
+    </header>
+
+    <form id="form-cep">
+      <label for="input-cep">Digite o CEP</label>
+      <div class="linha-formulario">
+        <input
+          type="text"
+          id="input-cep"
+          maxlength="9"
+          placeholder="Ex.: 30130010"
+          autocomplete="postal-code"
+          inputmode="numeric"
+          required
+        >
+        <button type="submit" id="btn-buscar">Buscar</button>
+      </div>
+    </form>
+
+    <p id="mensagem" role="status" aria-live="polite"></p>
+
+    <section id="resultado" class="oculto" aria-live="polite">
+      <div class="resultado-cabecalho">
+        <span class="selo">ENDEREÇO ENCONTRADO</span>
+        <h2>Dados do endereço</h2>
+      </div>
+      <dl class="dados">
+        <div class="dado">
+          <dt>CEP</dt>
+          <dd><span id="res-cep"></span></dd>
+        </div>
+        <div class="dado">
+          <dt>Logradouro</dt>
+          <dd><span id="res-logradouro"></span></dd>
+        </div>
+        <div class="dado">
+          <dt>Bairro</dt>
+          <dd><span id="res-bairro"></span></dd>
+        </div>
+        <div class="dado">
+          <dt>Cidade / UF</dt>
+          <dd><span id="res-cidade"></span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer>Dados consultados pela API pública ViaCEP.</footer>
+  </main>
+</body>
+</html>
